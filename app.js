@@ -4,6 +4,12 @@ const HIDDEN = ["portfolio", USER.toLowerCase(), `${USER.toLowerCase()}.github.i
 
 // Información extra de cada proyecto; los repos públicos nuevos aparecen solos con lo que diga GitHub
 const EXTRA = {
+  "securechat": {
+    download: true, type: "sec", title: "SecureChat",
+    description: "Mensajería cifrada de extremo a extremo hecha desde cero: chats, grupos, llamadas y videollamadas, con el servidor sin poder leer nada. Protocolo tipo Signal (X3DH + Double Ratchet) con inicio poscuántico. Apps para Windows, Android, Mac, Linux y navegador.",
+    features: ["X3DH, Double Ratchet y PQXDH poscuántico (ML-KEM-768)", "Remitente oculto: el servidor no sabe quién escribe", "Llamadas y videollamadas WebRTC, también de grupo", "Varios dispositivos, copia cifrada y código de recuperación", "Más de 170 pruebas automáticas y CodeQL en cada cambio"],
+    languages: { JavaScript: 486276, Python: 324743, CSS: 93083, HTML: 21875, Java: 14792 }
+  },
   "lumen-office": {
     download: true, type: "dev", title: "Lumen Office",
     description: "Suite ofimática de escritorio para Windows: documentos, hojas de cálculo y presentaciones compatibles con Word, Excel y PowerPoint, con notas y un asistente de IA que funciona sin conexión. Tauri, React y TypeScript.",
@@ -42,8 +48,9 @@ const EXTRA = {
   }
 };
 // Proyectos principales: siempre primero y en este orden
-const ORDER = ["lumen-office", "webaudit-sec", "forensix-hash"];
+const ORDER = ["securechat", "lumen-office", "webaudit-sec", "forensix-hash"];
 const FALLBACK = [
+  { name: "securechat", html_url: `https://github.com/${USER}/securechat`, language: "JavaScript", stargazers_count: 0, pushed_at: "2026-11-30T09:20:00Z", homepage: "https://zapermaster.github.io/securechat/" },
   { name: "lumen-office", html_url: `https://github.com/${USER}/lumen-office`, language: "TypeScript", stargazers_count: 0, pushed_at: "2026-11-02T13:00:00Z", homepage: "https://zapermaster.github.io/lumen-office/" },
   { name: "ForensiX-Hash", html_url: `https://github.com/${USER}/ForensiX-Hash`, language: "Python", stargazers_count: 0, pushed_at: "2026-11-04T09:00:00Z", homepage: "https://zapermaster.github.io/ForensiX-Hash/" },
   { name: "Hexagonia", html_url: `https://github.com/${USER}/Hexagonia`, language: "C#", stargazers_count: 0, pushed_at: "2026-10-26T13:20:47Z", homepage: "" },
