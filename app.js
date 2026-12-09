@@ -10,6 +10,12 @@ const EXTRA = {
     features: ["X3DH, Double Ratchet y PQXDH poscuántico (ML-KEM-768)", "Remitente oculto: el servidor no sabe quién escribe", "Llamadas y videollamadas WebRTC, también de grupo", "Varios dispositivos, copia cifrada y código de recuperación", "Más de 170 pruebas automáticas y CodeQL en cada cambio"],
     languages: { JavaScript: 486276, Python: 324743, CSS: 93083, HTML: 21875, Java: 14792 }
   },
+  "mini-siem": {
+    type: "sec", title: "Mini-SIEM",
+    description: "SIEM ligero para una red doméstica o una pyme: recoge los logs de Linux, Windows, nginx, firewalls y DNS, los normaliza y detecta ataques con reglas Sigma y correlaciones. Panel web instalable con incidentes, respuesta y cobertura MITRE ATT&CK. Python, con PyYAML como única dependencia.",
+    features: ["Syslog UDP, TCP y TLS, y agente de Windows con Sysmon", "Reglas Sigma con tests, backtesting e importación de SigmaHQ", "Fuerza bruta, password spraying, viaje imposible y otras correlaciones", "Incidentes, bloqueo de IPs, GeoIP y listas de amenazas", "Cobertura MITRE ATT&CK y avisos por Telegram, Discord, ntfy o correo"],
+    languages: { Python: 442040, HTML: 100824, PowerShell: 17348, JavaScript: 1146 }
+  },
   "lumen-office": {
     download: true, type: "dev", title: "Lumen Office",
     description: "Suite ofimática de escritorio para Windows: documentos, hojas de cálculo y presentaciones compatibles con Word, Excel y PowerPoint, con notas y un asistente de IA que funciona sin conexión. Tauri, React y TypeScript.",
@@ -48,9 +54,10 @@ const EXTRA = {
   }
 };
 // Proyectos principales: siempre primero y en este orden
-const ORDER = ["securechat", "lumen-office", "webaudit-sec", "forensix-hash"];
+const ORDER = ["securechat", "lumen-office", "mini-siem", "webaudit-sec", "forensix-hash"];
 const FALLBACK = [
   { name: "securechat", html_url: `https://github.com/${USER}/securechat`, language: "JavaScript", stargazers_count: 0, pushed_at: "2026-11-30T09:20:00Z", homepage: "https://zapermaster.github.io/securechat/" },
+  { name: "mini-siem", html_url: `https://github.com/${USER}/mini-siem`, language: "Python", stargazers_count: 0, pushed_at: "2026-12-01T10:26:33Z", homepage: "https://zapermaster.github.io/mini-siem/" },
   { name: "lumen-office", html_url: `https://github.com/${USER}/lumen-office`, language: "TypeScript", stargazers_count: 0, pushed_at: "2026-11-02T13:00:00Z", homepage: "https://zapermaster.github.io/lumen-office/" },
   { name: "ForensiX-Hash", html_url: `https://github.com/${USER}/ForensiX-Hash`, language: "Python", stargazers_count: 0, pushed_at: "2026-11-04T09:00:00Z", homepage: "https://zapermaster.github.io/ForensiX-Hash/" },
   { name: "Hexagonia", html_url: `https://github.com/${USER}/Hexagonia`, language: "C#", stargazers_count: 0, pushed_at: "2026-10-26T13:20:47Z", homepage: "" },
