@@ -11,7 +11,7 @@ const EXTRA = {
     languages: { JavaScript: 486276, Python: 324743, CSS: 93083, HTML: 21875, Java: 14792 }
   },
   "mini-siem": {
-    type: "sec", title: "Mini-SIEM",
+    download: true, type: "sec", title: "Mini-SIEM",
     description: "SIEM ligero para una red doméstica o una pyme: recoge los logs de Linux, Windows, nginx, firewalls y DNS, los normaliza y detecta ataques con reglas Sigma y correlaciones. Panel web instalable con incidentes, respuesta y cobertura MITRE ATT&CK. Python, con PyYAML como única dependencia.",
     features: ["Syslog UDP, TCP y TLS, y agente de Windows con Sysmon", "Reglas Sigma con tests, backtesting e importación de SigmaHQ", "Fuerza bruta, password spraying, viaje imposible y otras correlaciones", "Incidentes, bloqueo de IPs, GeoIP y listas de amenazas", "Cobertura MITRE ATT&CK y avisos por Telegram, Discord, ntfy o correo"],
     languages: { Python: 442040, HTML: 100824, PowerShell: 17348, JavaScript: 1146 }
@@ -56,13 +56,13 @@ const EXTRA = {
 // Proyectos principales: siempre primero y en este orden
 const ORDER = ["securechat", "lumen-office", "mini-siem", "webaudit-sec", "forensix-hash"];
 const FALLBACK = [
-  { name: "securechat", html_url: `https://github.com/${USER}/securechat`, language: "JavaScript", stargazers_count: 0, pushed_at: "2026-11-30T09:20:00Z", homepage: "https://zapermaster.github.io/securechat/" },
-  { name: "mini-siem", html_url: `https://github.com/${USER}/mini-siem`, language: "Python", stargazers_count: 0, pushed_at: "2026-12-01T10:26:33Z", homepage: "https://zapermaster.github.io/mini-siem/" },
-  { name: "lumen-office", html_url: `https://github.com/${USER}/lumen-office`, language: "TypeScript", stargazers_count: 0, pushed_at: "2026-11-02T13:00:00Z", homepage: "https://zapermaster.github.io/lumen-office/" },
-  { name: "ForensiX-Hash", html_url: `https://github.com/${USER}/ForensiX-Hash`, language: "Python", stargazers_count: 0, pushed_at: "2026-11-04T09:00:00Z", homepage: "https://zapermaster.github.io/ForensiX-Hash/" },
+  { name: "securechat", html_url: `https://github.com/${USER}/securechat`, language: "JavaScript", stargazers_count: 0, pushed_at: "2026-12-02T09:39:26Z", homepage: "https://zapermaster.github.io/securechat/" },
+  { name: "mini-siem", html_url: `https://github.com/${USER}/mini-siem`, language: "Python", stargazers_count: 0, pushed_at: "2026-12-09T08:29:09Z", homepage: "https://zapermaster.github.io/mini-siem/" },
+  { name: "lumen-office", html_url: `https://github.com/${USER}/lumen-office`, language: "TypeScript", stargazers_count: 0, pushed_at: "2026-12-01T09:11:21Z", homepage: "https://zapermaster.github.io/lumen-office/" },
+  { name: "ForensiX-Hash", html_url: `https://github.com/${USER}/ForensiX-Hash`, language: "Python", stargazers_count: 0, pushed_at: "2026-11-04T10:15:57Z", homepage: "https://zapermaster.github.io/ForensiX-Hash/" },
   { name: "Hexagonia", html_url: `https://github.com/${USER}/Hexagonia`, language: "C#", stargazers_count: 0, pushed_at: "2026-10-26T13:20:47Z", homepage: "" },
   { name: "GestionAulas", html_url: `https://github.com/${USER}/GestionAulas`, language: "HTML", stargazers_count: 0, pushed_at: "2026-10-26T10:58:24Z", homepage: "" },
-  { name: "WebAudit-Sec", html_url: `https://github.com/${USER}/WebAudit-Sec`, language: "Python", stargazers_count: 0, pushed_at: "2026-10-23T13:34:54Z", homepage: "" },
+  { name: "WebAudit-Sec", html_url: `https://github.com/${USER}/WebAudit-Sec`, language: "Python", stargazers_count: 0, pushed_at: "2026-11-05T08:27:13Z", homepage: "" },
   { name: "Libroman", html_url: `https://github.com/${USER}/Libroman`, language: "Python", stargazers_count: 1, pushed_at: "2026-10-26T09:46:56Z", homepage: "" }
 ];
 
@@ -86,14 +86,37 @@ function links(repo, x) {
   return out.join("");
 }
 
-function featuredItem(repo, langs) {
+// Fecha del último commit propio en la rama principal: no cuentan los de Dependabot ni otros bots,
+// ni los pushes a otras ramas. Se guarda 12 h en el navegador para no gastar el límite de la API.
+const isBot = c => /\[bot\]$/i.test(c.author?.login || c.commit?.author?.name || "");
+async function lastWork(repo) {
+  const key = `fecha:${repo.name}`;
+  try {
+    const c = JSON.parse(localStorage.getItem(key));
+    if (c && Date.now() - c.t < 12 * 3600e3) return c.d;
+  } catch {}
+  try {
+    const res = await fetch(`https://api.github.com/repos/${USER}/${repo.name}/commits?per_page=30`);
+    if (res.ok) {
+      const own = (await res.json()).find(c => !isBot(c));
+      if (own) {
+        const d = own.commit.author.date;
+        try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), d })); } catch {}
+        return d;
+      }
+    }
+  } catch {}
+  return repo.pushed_at;
+}
+
+function featuredItem(repo, langs, date) {
   const x = EXTRA[repo.name] || {};
   const el = document.createElement("article");
   el.className = "project";
   el.innerHTML = `
     <div class="project-top">
       <span class="project-kind">${KIND[kindOf(repo, x)]}</span>
-      <span>${esc(fmtDate(repo.pushed_at))}</span>
+      <span title="Último cambio">${esc(fmtDate(date))}</span>
     </div>
     <div class="project-body">
       <div>
@@ -140,11 +163,13 @@ async function load() {
     return r.language ? { [r.language]: 1 } : {};
   }));
 
+  const dates = await Promise.all(repos.map(r => rank(r) < ORDER.length ? lastWork(r) : r.pushed_at));
+
   const featured = document.getElementById("featured");
   const others = document.getElementById("others");
   featured.textContent = "";
   repos.forEach((r, i) => {
-    const el = rank(r) < ORDER.length ? featuredItem(r, langSets[i]) : otherItem(r, langSets[i]);
+    const el = rank(r) < ORDER.length ? featuredItem(r, langSets[i], dates[i]) : otherItem(r, langSets[i]);
     el.style.animationDelay = `${i * 60}ms`;
     (rank(r) < ORDER.length ? featured : others).appendChild(el);
   });

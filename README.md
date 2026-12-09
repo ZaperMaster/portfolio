@@ -21,7 +21,9 @@ repositorio nuevo, aparece solo en la web.
 ## Cómo funciona
 
 - Al cargar la página, consulta la **API pública de GitHub** y muestra cada repositorio público con
-  sus lenguajes, su fecha de actualización y sus enlaces.
+  sus lenguajes, la fecha de su último cambio y sus enlaces.
+- La fecha es la de mi último commit en la rama principal: no cuentan las actualizaciones automáticas
+  de Dependabot. Se guarda 12 horas en el navegador para no gastar el límite de la API.
 - Los proyectos de `ORDER` aparecen primero, en grande. El resto va a "Otros proyectos".
 - Los proyectos destacados tienen una ficha propia (descripción, funcionalidades y tipo Seguridad o
   Desarrollo) definida en el objeto `EXTRA` de `app.js`. Los demás usan la descripción que tengan
