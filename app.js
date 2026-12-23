@@ -25,8 +25,8 @@ const EXTRA = {
   "limpiador-metadatos": {
     download: true, type: "sec", title: "Limpiador de metadatos",
     description: "Muestra y elimina los datos ocultos de fotos, PDF, Word y Excel antes de compartirlos. Funciona en tu equipo, sin enviar nada a internet. Aplicación en Python para Windows, con ventana y versión de terminal.",
-    features: ["Ventana para arrastrar fotos y documentos", "Ubicación GPS, autor, empresa, fechas y modelo de cámara", "Imágenes sin recomprimir: los píxeles quedan idénticos", "Comentarios y control de cambios anónimos en Word y Excel", "PDF sin restos de versiones anteriores", "Verifica cada copia y nunca toca el original"],
-    languages: { Python: 69100 }
+    features: ["Ventana para arrastrar fotos y documentos", "Una carpeta a tu elección para todas las copias, con el peso de cada una", "Ubicación GPS, autor, empresa, fechas y modelo de cámara", "Imágenes sin recomprimir: los píxeles quedan idénticos", "Comentarios y control de cambios anónimos en Word y Excel", "PDF sin restos de versiones anteriores", "Verifica cada copia y nunca toca el original"],
+    languages: { Python: 90251 }
   },
   "lumen-office": {
     download: true, type: "dev", title: "Lumen Office",
@@ -71,7 +71,7 @@ const FALLBACK = [
   { name: "securechat", html_url: `https://github.com/${USER}/securechat`, language: "JavaScript", stargazers_count: 0, pushed_at: "2026-12-02T09:39:26Z", homepage: "https://zapermaster.github.io/securechat/" },
   { name: "mini-siem", html_url: `https://github.com/${USER}/mini-siem`, language: "Python", stargazers_count: 0, pushed_at: "2026-12-09T08:29:09Z", homepage: "https://zapermaster.github.io/mini-siem/" },
   { name: "PhishLens", html_url: `https://github.com/${USER}/PhishLens`, language: "TypeScript", stargazers_count: 0, pushed_at: "2026-12-09T11:12:10Z", homepage: "https://zapermaster.github.io/PhishLens/" },
-  { name: "limpiador-metadatos", html_url: `https://github.com/${USER}/limpiador-metadatos`, language: "Python", stargazers_count: 0, pushed_at: "2026-12-23T09:50:00Z", homepage: "" },
+  { name: "limpiador-metadatos", html_url: `https://github.com/${USER}/limpiador-metadatos`, language: "Python", stargazers_count: 0, pushed_at: "2026-12-23T10:20:42Z", homepage: "" },
   { name: "lumen-office", html_url: `https://github.com/${USER}/lumen-office`, language: "TypeScript", stargazers_count: 0, pushed_at: "2026-12-01T09:11:21Z", homepage: "https://zapermaster.github.io/lumen-office/" },
   { name: "ForensiX-Hash", html_url: `https://github.com/${USER}/ForensiX-Hash`, language: "Python", stargazers_count: 0, pushed_at: "2026-11-04T10:15:57Z", homepage: "https://zapermaster.github.io/ForensiX-Hash/" },
   { name: "Hexagonia", html_url: `https://github.com/${USER}/Hexagonia`, language: "C#", stargazers_count: 0, pushed_at: "2026-10-26T13:20:47Z", homepage: "" },
