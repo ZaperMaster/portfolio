@@ -24,8 +24,8 @@ const EXTRA = {
   },
   "limpiador-metadatos": {
     download: true, type: "sec", title: "Limpiador de metadatos",
-    description: "Muestra y elimina los datos ocultos de fotos, PDF, Word y Excel antes de compartirlos. Funciona en tu equipo, sin enviar nada a internet. Aplicación de línea de comandos en Python, con ejecutable para Windows.",
-    features: ["Ubicación GPS, autor, empresa, fechas y modelo de cámara", "Imágenes sin recomprimir: los píxeles quedan idénticos", "Comentarios y control de cambios anónimos en Word y Excel", "PDF sin restos de versiones anteriores", "Verifica cada copia y nunca toca el original"],
+    description: "Muestra y elimina los datos ocultos de fotos, PDF, Word y Excel antes de compartirlos. Funciona en tu equipo, sin enviar nada a internet. Aplicación en Python para Windows, con ventana y versión de terminal.",
+    features: ["Ventana para arrastrar fotos y documentos", "Ubicación GPS, autor, empresa, fechas y modelo de cámara", "Imágenes sin recomprimir: los píxeles quedan idénticos", "Comentarios y control de cambios anónimos en Word y Excel", "PDF sin restos de versiones anteriores", "Verifica cada copia y nunca toca el original"],
     languages: { Python: 69100 }
   },
   "lumen-office": {
